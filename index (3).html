@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria Chistol — Customer Success Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --dark:#12100e;
+  --dark2:#1c1916;
+  --accent:#c4783a;
+  --accent2:#8b4513;
+  --cream:#faf8f3;
+  --warm:#f0ece2;
+  --muted:#8a8075;
+  --rule:#d9d3c7;
+  --text:#2c2825;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:64px;
+  background:rgba(18,16,14,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(196,120,58,0.15);
+  transition:all 0.3s;
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:600;
+  color:var(--cream);letter-spacing:0.5px;
+}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:36px}
+.nav-links a{
+  font-size:12px;font-weight:500;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(250,248,243,0.6);
+  text-decoration:none;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--accent)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:var(--dark);
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:120px 64px 80px;
+  position:relative;z-index:2;
+}
+.hero-tag{
+  font-size:11px;font-weight:500;letter-spacing:4px;
+  text-transform:uppercase;color:var(--accent);
+  margin-bottom:20px;
+}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:72px;font-weight:300;line-height:1.05;
+  color:var(--cream);margin-bottom:8px;
+}
+.hero-name span{font-weight:600;color:var(--accent)}
+.hero-title{
+  font-size:14px;font-weight:400;letter-spacing:3px;
+  text-transform:uppercase;color:rgba(250,248,243,0.45);
+  margin-bottom:40px;
+}
+.hero-bio{
+  font-size:15px;font-weight:300;line-height:1.85;
+  color:rgba(250,248,243,0.65);max-width:480px;
+  margin-bottom:48px;
+}
+.hero-stats{display:flex;gap:40px;margin-bottom:48px}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:44px;font-weight:300;color:var(--accent);line-height:1;
+}
+.stat-label{
+  font-size:11px;font-weight:400;letter-spacing:1.5px;
+  text-transform:uppercase;color:rgba(250,248,243,0.4);
+  margin-top:4px;
+}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{
+  padding:13px 32px;background:var(--accent);color:var(--cream);
+  font-size:12px;font-weight:500;letter-spacing:2px;
+  text-transform:uppercase;text-decoration:none;
+  transition:background 0.2s;border:none;cursor:pointer;
+}
+.btn-primary:hover{background:var(--accent2)}
+.btn-outline{
+  padding:13px 32px;background:transparent;
+  border:1px solid rgba(250,248,243,0.25);color:rgba(250,248,243,0.7);
+  font-size:12px;font-weight:500;letter-spacing:2px;
+  text-transform:uppercase;text-decoration:none;
+  transition:all 0.2s;
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+.hero-right{
+  position:relative;overflow:hidden;
+}
+.hero-photo{
+  width:100%;height:100%;object-fit:cover;object-position:center top;
+  opacity:0.5;filter:grayscale(20%);
+  transition:opacity 0.6s;
+}
+.hero-right::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg, var(--dark) 0%, transparent 50%);
+  z-index:1;
+}
+.hero-right::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:200px;
+  background:linear-gradient(transparent, var(--dark));
+  z-index:1;
+}
+
+/* ── CONTACT BAR ── */
+.contact-bar{
+  background:var(--dark2);
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:0;
+  border-bottom:1px solid rgba(196,120,58,0.2);
+}
+.contact-bar-item{
+  display:flex;align-items:center;gap:10px;
+  padding:18px 36px;
+  font-size:12.5px;font-weight:300;color:rgba(250,248,243,0.55);
+  text-decoration:none;
+  border-right:1px solid rgba(255,255,255,0.06);
+  transition:color 0.2s;
+}
+.contact-bar-item:last-child{border-right:none}
+.contact-bar-item:hover{color:var(--accent)}
+.contact-bar-item svg{opacity:0.5;flex-shrink:0}
+
+/* ── SECTIONS ── */
+section{padding:100px 0}
+.container{max-width:1100px;margin:0 auto;padding:0 60px}
+.section-eyebrow{
+  font-size:10px;font-weight:500;letter-spacing:4px;
+  text-transform:uppercase;color:var(--accent);
+  margin-bottom:12px;
+}
+.section-heading{
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;font-weight:300;color:var(--text);
+  line-height:1.1;margin-bottom:48px;
+}
+
+/* ── ABOUT ── */
+#about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-text{font-size:15px;font-weight:300;line-height:1.9;color:#4a453f}
+.about-text p+p{margin-top:20px}
+.about-skills{display:flex;flex-direction:column;gap:0}
+.skill-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0;
+  border-bottom:1px solid var(--rule);
+}
+.skill-row:first-child{border-top:1px solid var(--rule)}
+.skill-name{font-size:13px;font-weight:400;color:var(--text)}
+.skill-dots{display:flex;gap:5px}
+.sd{width:7px;height:7px;border-radius:50%;background:var(--rule)}
+.sd.on{background:var(--accent)}
+.skill-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--dark);}
+#experience .section-heading{color:var(--cream)}
+#experience .section-eyebrow{color:var(--accent)}
+.exp-grid{display:flex;flex-direction:column;gap:0}
+.exp-card{
+  display:grid;grid-template-columns:200px 1fr;
+  gap:40px;padding:48px 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.exp-card:last-child{border-bottom:none}
+.exp-card-left{padding-top:4px}
+.exp-year{
+  font-size:11px;font-weight:500;letter-spacing:2px;
+  text-transform:uppercase;color:var(--accent);
+  margin-bottom:8px;
+}
+.exp-co{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:600;color:var(--cream);
+  margin-bottom:4px;line-height:1.2;
+}
+.exp-loc{
+  font-size:12px;color:rgba(250,248,243,0.35);
+  display:flex;align-items:center;gap:5px;margin-top:8px;
+}
+.exp-card-right{}
+.exp-pos{
+  font-size:12px;font-weight:500;letter-spacing:2px;
+  text-transform:uppercase;color:var(--accent);
+  margin-bottom:20px;
+}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:10px}
+.exp-bullets li{
+  font-size:13.5px;font-weight:300;line-height:1.75;
+  color:rgba(250,248,243,0.6);
+  padding-left:16px;position:relative;
+}
+.exp-bullets li::before{
+  content:'—';position:absolute;left:0;
+  color:var(--accent);font-size:10px;top:4px;
+}
+.exp-bullets strong{font-weight:500;color:rgba(250,248,243,0.85)}
+.kpi-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.kpi{
+  padding:7px 14px;
+  border:1px solid rgba(196,120,58,0.3);
+  border-left:3px solid var(--accent);
+  font-size:11.5px;font-weight:500;color:var(--accent);
+  background:rgba(196,120,58,0.05);
+}
+.exp-gap{
+  padding:32px 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  display:grid;grid-template-columns:200px 1fr;gap:40px;
+}
+.gap-label{
+  font-size:11px;font-weight:400;letter-spacing:1px;
+  text-transform:uppercase;color:rgba(250,248,243,0.25);
+  padding-top:4px;
+}
+.gap-text{
+  font-size:13px;font-weight:300;font-style:italic;
+  color:rgba(250,248,243,0.3);line-height:1.7;
+  align-self:center;
+}
+
+/* ── STRENGTHS ── */
+#strengths{background:var(--warm)}
+.strengths-wrap{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+}
+.str-card{
+  background:var(--cream);padding:32px 28px;
+  border-bottom:3px solid transparent;
+  transition:all 0.25s;cursor:default;
+}
+.str-card:hover{border-bottom-color:var(--accent);background:#fff}
+.str-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-weight:300;color:var(--rule);
+  margin-bottom:12px;
+}
+.str-text{font-size:13px;font-weight:400;color:var(--text);line-height:1.5}
+
+/* ── LANGUAGES & TOOLS ── */
+#more{background:var(--dark2)}
+#more .section-heading{color:var(--cream)}
+#more .section-eyebrow{color:var(--accent)}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.lang-list2{display:flex;flex-direction:column;gap:16px}
+.lang-row{
+  display:flex;align-items:center;gap:16px;
+}
+.lang-n{
+  font-size:13px;font-weight:400;color:rgba(250,248,243,0.8);
+  min-width:100px;
+}
+.lang-bar-wrap{flex:1;height:3px;background:rgba(255,255,255,0.08);}
+.lang-bar{height:100%;background:var(--accent);}
+.lang-lv{
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(250,248,243,0.3);min-width:50px;text-align:right;
+}
+.tools-wrap{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.tool-tag{
+  padding:7px 14px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  font-size:11.5px;font-weight:300;color:rgba(250,248,243,0.55);
+  transition:all 0.2s;
+}
+.tool-tag:hover{background:rgba(196,120,58,0.1);border-color:rgba(196,120,58,0.4);color:var(--accent)}
+.edu-list2{display:flex;flex-direction:column;gap:24px;margin-top:32px}
+.edu-card2{
+  padding:20px 24px;
+  border-left:2px solid var(--accent);
+  background:rgba(255,255,255,0.03);
+}
+.edu-deg{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:600;color:rgba(250,248,243,0.85);
+  margin-bottom:4px;
+}
+.edu-sch{font-size:12px;color:rgba(250,248,243,0.35);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--dark);
+  padding:40px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(196,120,58,0.15);
+}
+.footer-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:600;color:var(--cream);
+}
+.footer-name span{color:var(--accent)}
+.footer-note{font-size:11px;color:rgba(250,248,243,0.25);letter-spacing:1px}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:120px 32px 80px}
+  .hero-name{font-size:52px}
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .about-grid,.more-grid,.exp-card,.exp-gap{grid-template-columns:1fr;gap:24px}
+  .strengths-wrap{grid-template-columns:1fr 1fr}
+  .container{padding:0 24px}
+  section{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Maria <span>Chistol</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#strengths">Strengths</a>
+    <a href="#more">Skills</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Customer Success Manager &nbsp;·&nbsp; Enterprise &nbsp;·&nbsp; SaaS</div>
+    <h1 class="hero-name">Maria<br><span>Chistol</span></h1>
+    <p class="hero-title">EMEA &amp; APAC · Dublin, Ireland</p>
+    <p class="hero-bio">Customer Success and Account Manager with experience managing enterprise and mid-market portfolios. Trusted advisor combining performance insights with strategic guidance to drive retention, growth, and long-term value.</p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">56</div>
+        <div class="stat-label">Enterprise Clients</div>
+      </div>
+      <div>
+        <div class="stat-num">€300K</div>
+        <div class="stat-label">Monthly Budget Managed</div>
+      </div>
+      <div>
+        <div class="stat-num">6</div>
+        <div class="stat-label">Languages</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="mailto:mariachistol1@gmail.com" class="btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn-outline">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-photo" src="data:image/png;base64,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" alt="Maria Chistol">
+  </div>
+</section>
+
+<!-- CONTACT BAR -->
+<div class="contact-bar">
+  <a href="mailto:mariachistol1@gmail.com" class="contact-bar-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h18v14H3z"/><path d="m3 5 9 8 9-8"/></svg>
+    mariachistol1@gmail.com
+  </a>
+  <div class="contact-bar-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 1.18h3a2 2 0 0 1 2 1.72c.13 1 .37 1.97.72 2.91a2 2 0 0 1-.45 2.11L7.91 8.84a16 16 0 0 0 6 6l.88-.88a2 2 0 0 1 2.11-.45c.94.35 1.91.59 2.91.72a2 2 0 0 1 1.72 2.05z"/></svg>
+    +351 913 552 486
+  </div>
+  <div class="contact-bar-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+    Dublin, Ireland
+  </div>
+  <a href="https://linkedin.com/in/mariachistol" target="_blank" class="contact-bar-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    LinkedIn
+  </a>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-eyebrow reveal">Profile</div>
+    <h2 class="section-heading reveal">About Me</h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="about-text">Customer Success and Account Manager with experience managing enterprise and mid-market portfolios across EMEA and APAC. Proven ability to drive customer retention, adoption, and account growth through a consultative, data-driven approach.</p>
+        <p class="about-text" style="margin-top:20px">Trusted advisor to clients, combining performance insights with strategic guidance to improve business outcomes, reduce churn risk, and increase customer lifetime value. Experienced in cross-functional collaboration with product, policy, and engineering teams to resolve complex challenges and deliver long-term success.</p>
+      </div>
+      <div class="about-skills reveal">
+        <div class="skill-row">
+          <span class="skill-name">English</span>
+          <div class="skill-dots"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div></div>
+          <span class="skill-label">Native</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">French</span>
+          <div class="skill-dots"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div></div>
+          <span class="skill-label">Native</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Romanian</span>
+          <div class="skill-dots"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div></div>
+          <span class="skill-label">Native</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Russian</span>
+          <div class="skill-dots"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div></div>
+          <span class="skill-label">Conversational</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Spanish</span>
+          <div class="skill-dots"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div></div>
+          <span class="skill-label">Conversational</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Portuguese</span>
+          <div class="skill-dots"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div></div>
+          <span class="skill-label">Conversational</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-eyebrow reveal">Career</div>
+    <h2 class="section-heading reveal">Work Experience</h2>
+    <div class="exp-grid">
+
+      <div class="exp-card reveal">
+        <div class="exp-card-left">
+          <div class="exp-year">Feb 2022 – Present</div>
+          <div class="exp-co">Accenture</div>
+          <div class="exp-loc">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+            Lisbon, Portugal
+          </div>
+        </div>
+        <div class="exp-card-right">
+          <div class="exp-pos">Performance Marketing &amp; Customer Success Specialist</div>
+          <ul class="exp-bullets">
+            <li>Managed a portfolio of <strong>56 enterprise and mid-market clients</strong>, driving campaign performance across EMEA and APAC markets.</li>
+            <li>Led strategic account growth for enterprise clients including <strong>L'Oréal and H&amp;M</strong>, delivering data-driven recommendations that improved engagement and long-term retention.</li>
+            <li>Collaborated cross-functionally with policy, product, and engineering teams to resolve escalations and deliver effective solutions for advertisers.</li>
+            <li>Identified upsell and optimisation opportunities, contributing to increased media investment and campaign expansion.</li>
+            <li>Owned end-to-end campaign performance across monthly budgets of up to <strong>€300K</strong>, ensuring consistent KPI alignment.</li>
+          </ul>
+          <div class="kpi-row">
+            <div class="kpi">↑ 23% CSAT Score</div>
+            <div class="kpi">↑ 15% Conversion Rate</div>
+            <div class="kpi">↓ 25% Churn Risk</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-gap reveal">
+        <div class="gap-label">2019 – 2022</div>
+        <div class="gap-text">Career break — cared for family members during the COVID-19 pandemic. Maintained professional development through online learning in performance marketing and analytics.</div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-card-left">
+          <div class="exp-year">2018 – 2019</div>
+          <div class="exp-co">ChartWorld</div>
+          <div class="exp-loc">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+            Singapore
+          </div>
+        </div>
+        <div class="exp-card-right">
+          <div class="exp-pos">Credit Control Executive</div>
+          <ul class="exp-bullets">
+            <li>Partnered with sales teams to improve customer retention and revenue stability through strategic credit management.</li>
+            <li>Resolved client billing challenges, strengthening relationships and improving overall customer experience.</li>
+            <li>Improved cash flow efficiency through data-driven financial analysis and customer account management.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-card-left">
+          <div class="exp-year">May 2018 – Mar 2019</div>
+          <div class="exp-co">Naylors Pte Ltd</div>
+          <div class="exp-loc">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+            Singapore
+          </div>
+        </div>
+        <div class="exp-card-right">
+          <div class="exp-pos">Marketing &amp; Sales Representative</div>
+          <ul class="exp-bullets">
+            <li>Drove market expansion by securing <strong>8 new retail partnerships</strong> across Singapore and Malaysia (The Dairy Farm Group, NTUC FairPrice, AEON, Jaya Grocer).</li>
+            <li>Executed eCommerce campaigns on Redmart.com, improving online visibility and sales performance.</li>
+            <li>Designed and produced creative marketing assets within brand guidelines for online and in-store campaigns.</li>
+            <li>Conducted data analysis on shopper behaviour and category trends to inform commercial decisions.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section id="strengths">
+  <div class="container">
+    <div class="section-eyebrow reveal">What I Bring</div>
+    <h2 class="section-heading reveal">Core Strengths</h2>
+    <div class="strengths-wrap">
+      <div class="str-card reveal"><div class="str-num">01</div><div class="str-text">Customer Retention &amp; Churn Mitigation</div></div>
+      <div class="str-card reveal"><div class="str-num">02</div><div class="str-text">Account Management &amp; Portfolio Ownership</div></div>
+      <div class="str-card reveal"><div class="str-num">03</div><div class="str-text">Customer Lifecycle Management</div></div>
+      <div class="str-card reveal"><div class="str-num">04</div><div class="str-text">Upsell &amp; Expansion Strategy</div></div>
+      <div class="str-card reveal"><div class="str-num">05</div><div class="str-text">Stakeholder Management</div></div>
+      <div class="str-card reveal"><div class="str-num">06</div><div class="str-text">Data-Driven Decision Making</div></div>
+      <div class="str-card reveal"><div class="str-num">07</div><div class="str-text">Business Reviews &amp; Strategic Advisory</div></div>
+      <div class="str-card reveal"><div class="str-num">08</div><div class="str-text">Cross-Functional Collaboration</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS & EDUCATION -->
+<section id="more">
+  <div class="container">
+    <div class="section-eyebrow reveal">Background</div>
+    <h2 class="section-heading reveal">Tools &amp; Education</h2>
+    <div class="more-grid">
+      <div class="reveal">
+        <div class="section-eyebrow" style="margin-bottom:20px">Tools &amp; Platforms</div>
+        <div class="tools-wrap">
+          <span class="tool-tag">Google Ads</span>
+          <span class="tool-tag">GA4</span>
+          <span class="tool-tag">Tag Manager</span>
+          <span class="tool-tag">Slack</span>
+          <span class="tool-tag">Notion</span>
+          <span class="tool-tag">Asana</span>
+          <span class="tool-tag">ClickUp</span>
+          <span class="tool-tag">Figma</span>
+          <span class="tool-tag">Google Sheets</span>
+          <span class="tool-tag">Agentic AI</span>
+          <span class="tool-tag">Agile</span>
+          <span class="tool-tag">Microsoft Teams</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-eyebrow" style="margin-bottom:20px">Education</div>
+        <div class="edu-list2">
+          <div class="edu-card2">
+            <div class="edu-deg">MSc International Management</div>
+            <div class="edu-sch">Oxford Brookes University, UK</div>
+          </div>
+          <div class="edu-card2">
+            <div class="edu-deg">BSc Economics &amp; Management</div>
+            <div class="edu-sch">University of Bordeaux, France</div>
+          </div>
+          <div class="edu-card2">
+            <div class="edu-deg">International Baccalaureate</div>
+            <div class="edu-sch">"Ion Creanga" Lyceum, Moldova</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Maria <span>Chistol</span></div>
+  <div class="footer-note">Customer Success Manager · Dublin, Ireland</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
